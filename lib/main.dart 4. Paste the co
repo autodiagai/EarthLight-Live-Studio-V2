@@ -1,0 +1,116 @@
+
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const EarthLightApp());
+}
+
+class EarthLightApp extends StatelessWidget {
+  const EarthLightApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'EarthLight Live Studio',
+      theme: ThemeData(
+        brightness: Brightness.dark,
+        colorSchemeSeed: Colors.deepPurple,
+        useMaterial3: true,
+      ),
+      home: const StudioHome(),
+    );
+  }
+}
+
+class StudioHome extends StatelessWidget {
+  const StudioHome({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('EarthLight Live Studio'),
+        centerTitle: true,
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const SizedBox(height: 20),
+            const Icon(
+              Icons.video_camera_front,
+              size: 75,
+              color: Colors.deepPurpleAccent,
+            ),
+            const SizedBox(height: 15),
+            const Text(
+              'Create. Edit. Produce.',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 10),
+            const Text(
+              'Your mobile video production studio.',
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 30),
+            _studioButton(
+              Icons.videocam,
+              'Record Video',
+              () {},
+            ),
+            _studioButton(
+              Icons.video_library,
+              'Import Video',
+              () {},
+            ),
+            _studioButton(
+              Icons.content_cut,
+              'Edit and Trim',
+              () {},
+            ),
+            _studioButton(
+              Icons.auto_awesome,
+              'Effects and Filters',
+              () {},
+            ),
+            _studioButton(
+              Icons.save_alt,
+              'Export Video',
+              () {},
+            ),
+            const Spacer(),
+            const Text(
+              'EarthLight App Developers',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: Colors.white54),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _studioButton(
+    IconData icon,
+    String label,
+    VoidCallback onPressed,
+  ) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: FilledButton.icon(
+        onPressed: onPressed,
+        icon: Icon(icon),
+        label: Text(label),
+        style: FilledButton.styleFrom(
+          padding: const EdgeInsets.symmetric(vertical: 16),
+        ),
+      ),
+    );
+  }
+}
